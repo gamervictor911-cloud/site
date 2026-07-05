@@ -3,54 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classic Motors | Relíquias Sobre Rodas</title>
+    <title>MotoExpert | Oficina, Peças e Acessórios</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Cabeçalho / Menu -->
     <header>
-        <h1>CLASSIC MOTORS</h1>
-        <p>Encontre a máquina do seu passado aqui</p>
+        <div class="header-container">
+            <h1>MOTO<span>EXPERT</span></h1>
+            <nav>
+                <a href="#agendamento">Agendar Revisão</a>
+                <a href="#produtos">Produtos da Loja</a>
+                <a href="#pecas">Peças</a>
+            </nav>
+        </div>
     </header>
 
-    <div class="container">
-        <div class="catalogo">
+    <!-- Seção de Agendamento -->
+    <section id="agendamento" class="section-container">
+        <h2>Agende sua Revisão</h2>
+        <p class="subtitle">Escolha o melhor dia e horário para cuidar da sua máquina</p>
+        
+        <form id="form-agendamento" class="form-agendamento" onsubmit="confirmarAgendamento(event)">
+            <div class="form-group">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" required placeholder="Ex: João Silva">
+            </div>
             
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1618287513101-314ef82ec4f9?w=500&auto=format&fit=crop&q=60')"></div>
-                <div class="card-content">
-                    <h2 class="card-title">Chevrolet Opala SS 4.1</h2>
-                    <p class="card-specs">Ano: 1976 <br> Câmbio: Manual de 4 marchas <br> Cor: Amarelo com faixas pretas</p>
-                    <div class="card-price">R$ 115.000</div>
-                    <button class="btn-comprar" onclick="comprarCarro('Chevrolet Opala SS 1976')">Tenho Interesse</button>
+            <div class="form-group">
+                <label for="moto">Modelo da Moto:</label>
+                <input type="text" id="moto" required placeholder="Ex: Honda Titan 160 / Yamaha Fazer 250">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="data">Data Desejada:</label>
+                    <input type="date" id="data" required>
+                </div>
+                <div class="form-group">
+                    <label for="horario">Horário:</label>
+                    <select id="horario" required>
+                        <option value="">Selecione...</option>
+                        <option value="08:00">08:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="16:00">16:00</option>
+                    </select>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=500&auto=format&fit=crop&q=60')"></div>
-                <div class="card-content">
-                    <h2 class="card-title">Ford Maverick GT V8</h2>
-                    <p class="card-specs">Ano: 1974 <br> Motor: 302 V8 Original <br> Restauração: Placa preta 100%</p>
-                    <div class="card-price">R$ 185.000</div>
-                    <button class="btn-comprar" onclick="comprarCarro('Ford Maverick GT V8 1974')">Tenho Interesse</button>
+            <button type="submit" class="btn-primary">Confirmar Agendamento</button>
+        </form>
+    </section>
+
+    <!-- Seção de Produtos da Loja -->
+    <section id="produtos" class="section-container bg-dark">
+        <h2>Produtos em Destaque</h2>
+        <p class="subtitle">Equipamentos e acessórios para o piloto</p>
+        
+        <div class="grid-produtos">
+            <!-- Produto 1 -->
+            <div class="card-item">
+                <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?w=400&auto=format&fit=crop&q=60')"></div>
+                <div class="card-info">
+                    <h3>Capacete Escamoteável Pro</h3>
+                    <p class="desc">Alta proteção com viseira solar interna e design aerodinâmico.</p>
+                    <div class="preco">R$ 450,00</div>
+                    <button class="btn-buy" onclick="adicionarAoCarrinho('Capacete Escamoteável Pro')">Comprar</button>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500&auto=format&fit=crop&q=60')"></div>
-                <div class="card-content">
-                    <h2 class="card-title">Volkswagen Fusca 1300</h2>
-                    <p class="card-specs">Ano: 1968 <br> Detalhes: Interna de época de luxo <br> Mecânica: Totalmente revisada</p>
-                    <div class="card-price">R$ 38.000</div>
-                    <button class="btn-comprar" onclick="comprarCarro('Volkswagen Fusca 1300 1968')">Tenho Interesse</button>
+            <!-- Produto 2 -->
+            <div class="card-item">
+                <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=400&auto=format&fit=crop&q=60')"></div>
+                <div class="card-info">
+                    <h3>Luvas de Couro Alpinas</h3>
+                    <p class="desc">Material reforçado nas palmas, ideal para viagens longas ou dia a dia.</p>
+                    <div class="preco">R$ 120,00</div>
+                    <button class="btn-buy" onclick="adicionarAoCarrinho('Luvas de Couro Alpinas')">Comprar</button>
                 </div>
             </div>
-
         </div>
-    </div>
+    </section>
 
+    <!-- Seção de Peças -->
+    <section id="pecas" class="section-container">
+        <h2>Peças de Reposição</h2>
+        <p class="subtitle">Peças originais e paralelas de alta qualidade para sua moto</p>
+        
+        <div class="grid-produtos">
+            <!-- Peça 1 -->
+            <div class="card-item">
+                <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?w=400&auto=format&fit=crop&q=60')"></div>
+                <div class="card-info">
+                    <h3>Kit Relação (Corrente/Coroa/Pinhão)</h3>
+                    <p class="desc">Aço 1045 reforçado, alta durabilidade para motos até 300cc.</p>
+                    <div class="preco">R$ 180,00</div>
+                    <button class="btn-buy" onclick="adicionarAoCarrinho('Kit Relação 1045')">Comprar Peça</button>
+                </div>
+            </div>
+
+            <!-- Peça 2 -->
+            <div class="card-item">
+                <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1615887023516-9b6bcd559e87?w=400&auto=format&fit=crop&q=60')"></div>
+                <div class="card-info">
+                    <h3>Pastilha de Freio Cerâmica</h3>
+                    <p class="desc">Frenagem macia, eficiente e com menor desgaste do disco.</p>
+                    <div class="preco">R$ 45,00</div>
+                    <button class="btn-buy" onclick="adicionarAoCarrinho('Pastilha de Freio Cerâmica')">Comprar Peça</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
     <footer>
-        <p>&copy; 2026 Classic Motors. Todos os direitos reservados. Fotos ilustrativas.</p>
+        <p>&copy; 2026 MotoExpert Oficial. Oficina Mecânica e Auto Peças.</p>
     </footer>
 
     <script src="script.js"></script>
